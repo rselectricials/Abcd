@@ -1,0 +1,3 @@
+import {v2 as cloudinary} from 'cloudinary';
+if(process.env.CLOUDINARY_CLOUD_NAME) cloudinary.config({cloud_name:process.env.CLOUDINARY_CLOUD_NAME,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET});
+export async function uploadImage(file:File){if(!process.env.CLOUDINARY_CLOUD_NAME) throw new Error('IMAGE_STORAGE_NOT_CONFIGURED'); const buf=Buffer.from(await file.arrayBuffer()); return await new Promise<string>((resolve,reject)=>cloudinary.uploader.upload_stream({folder:'nixora-shop/products',resource_type:'image'},(e,r)=>e||!r?reject(e||new Error('UPLOAD_FAILED')):resolve(r.secure_url)).end(buf));}
